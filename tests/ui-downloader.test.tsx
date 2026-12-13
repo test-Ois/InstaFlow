@@ -40,7 +40,7 @@ describe("InstaFlow UI and Downloader interactions", () => {
     expect(screen.getByRole("button", { name: "Danger" })).toHaveClass("liquid-glass-danger");
   });
 
-  it("renders the homepage hero, downloader, sections, FAQ, and footer without auth links", () => {
+  it("renders a minimal homepage without FAQ, filler sections, or account links", () => {
     render(
       <ToastProvider>
         <Navbar />
@@ -50,19 +50,17 @@ describe("InstaFlow UI and Downloader interactions", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Your videos. Your flow."
+      "Instagram downloader"
     );
-    expect(screen.getByPlaceholderText("Paste your Instagram link here...")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Get Download Options/i })).toBeInTheDocument();
-    expect(screen.getByText(/01 — Copy Link/i)).toBeInTheDocument();
-    expect(screen.getByText(/02 — Paste Link/i)).toBeInTheDocument();
-    expect(screen.getByText(/03 — Download/i)).toBeInTheDocument();
-    expect(screen.getByText(/Is InstaFlow free\?/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Paste Instagram URL")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Check link/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Frequently Asked Questions/i)).toBeNull();
+    expect(screen.queryByText(/Why InstaFlow/i)).toBeNull();
+    expect(screen.queryByText(/How It Works/i)).toBeNull();
     expect(
-      screen.getByText(/not affiliated with, endorsed by, or connected to Instagram/i)
+      screen.getByText(/not affiliated with Instagram or Meta/i)
     ).toBeInTheDocument();
 
-    // Ensure no login/signup/dashboard links exist
     expect(screen.queryByRole("link", { name: /login|sign in|register|dashboard/i })).toBeNull();
   });
 
@@ -104,28 +102,24 @@ describe("InstaFlow UI and Downloader interactions", () => {
       </ToastProvider>
     );
 
-    const input = screen.getByPlaceholderText("Paste your Instagram link here...");
-    const submitBtn = screen.getByRole("button", { name: /Get Download Options/i });
+    const input = screen.getByPlaceholderText("Paste Instagram URL");
+    const submitBtn = screen.getByRole("button", { name: /Check link/i });
 
-    // Submit invalid URL first
     fireEvent.change(input, { target: { value: "https://youtube.com/watch?v=123" } });
     fireEvent.click(submitBtn);
 
     expect(await screen.findByText(/Invalid Instagram URL/i)).toBeInTheDocument();
 
-    // Clear input
     const clearBtn = screen.getByRole("button", { name: /Clear link/i });
     fireEvent.click(clearBtn);
     expect(input).toHaveValue("");
 
-    // Paste from clipboard
     const pasteBtn = screen.getByRole("button", { name: /Paste from clipboard/i });
     fireEvent.click(pasteBtn);
     await waitFor(() => {
       expect(input).toHaveValue("https://www.instagram.com/reel/C8Sample123/");
     });
 
-    // Submit valid link -> renders honest unavailable response
     fireEvent.click(submitBtn);
     expect(await screen.findByText(/Media Unavailable for Download/i)).toBeInTheDocument();
   });
@@ -195,20 +189,19 @@ describe("InstaFlow UI and Downloader interactions", () => {
       </ToastProvider>
     );
 
-    const input = screen.getByPlaceholderText("Paste your Instagram link here...");
+    const input = screen.getByPlaceholderText("Paste Instagram URL");
     fireEvent.change(input, {
       target: { value: "https://www.instagram.com/reel/C8Sample123/" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Get Download Options/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Check link/i }));
 
     expect(await screen.findByText("Ocean sunset timelapse")).toBeInTheDocument();
     expect(screen.getByText("Instagram Reel (MP4)")).toBeInTheDocument();
 
-    const dlBtn = screen.getByRole("button", { name: /^Download$/i });
-    fireEvent.click(dlBtn);
+    fireEvent.click(screen.getByRole("button", { name: /^Download$/i }));
 
     expect(
-      await screen.findByText(/Download completed for instaflow_reel_C8Sample123_1\.mp4/i)
+      await screen.findByText(/Download completed for instaflow_reel_C8Sample123_1.mp4/i)
     ).toBeInTheDocument();
   });
 });
