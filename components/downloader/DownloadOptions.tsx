@@ -33,11 +33,7 @@ export function DownloadOptions({
 
   return (
     <div className="space-y-2.5" aria-label="Available download options">
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium text-[#A5A5AD]">
-          Permitted Download Options ({options.length})
-        </h3>
-      </div>
+      <h3 className="text-sm font-medium text-[#A5A5AD]">Available downloads</h3>
 
       <ul className="space-y-2.5">
         {options.map((option) => {
@@ -50,7 +46,7 @@ export function DownloadOptions({
               key={option.id}
               className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-[#202027]/75 p-3.5 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]">
                   <Icon className="h-4.5 w-4.5 text-[#F77737]" aria-hidden="true" />
                 </div>
@@ -68,7 +64,7 @@ export function DownloadOptions({
                     {typeof option.fileSizeBytes === "number" && (
                       <span>{formatBytes(option.fileSizeBytes)}</span>
                     )}
-                    <span className="truncate max-w-full sm:max-w-[200px] text-[#71717A]">
+                    <span className="max-w-full truncate text-[#71717A] sm:max-w-[200px]">
                       {option.filename}
                     </span>
                   </div>
@@ -79,9 +75,9 @@ export function DownloadOptions({
                 size="md"
                 onClick={() => onDownload(option)}
                 isLoading={isThisDownloading}
-                loadingText="Downloading..."
+                loadingText="Downloading"
                 disabled={isDownloading && !isThisDownloading}
-                className="w-full sm:w-auto shrink-0"
+                className="w-full shrink-0 sm:w-auto"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download</span>
