@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ClipboardPaste, Download, Link2, X } from "lucide-react";
+import { ClipboardPaste, Download, Instagram, Link2, X } from "lucide-react";
 import { GlassIconButton, GlassPrimaryButton } from "@/components/ui/glass-button";
 import { GlassInput } from "@/components/ui/glass-input";
 
@@ -30,52 +30,32 @@ export function UrlInput({
 }: UrlInputProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     onSubmit();
   };
 
   return (
     <form onSubmit={handleFormSubmit} noValidate className="space-y-4">
-      <div className="flex flex-col items-center text-center space-y-2.5 sm:flex-row sm:items-center sm:text-left sm:gap-3.5 sm:space-y-0">
+      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:gap-3.5 sm:text-left">
         <div
-          className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22)]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22)]"
           aria-hidden="true"
         >
-          <span
-            className="absolute inset-0 rounded-2xl opacity-25"
-            style={{
-              background:
-                "linear-gradient(135deg, #C13584 0%, #E1306C 40%, #F77737 75%, #FCAF45 100%)",
-            }}
-          />
-          <svg
-            viewBox="0 0 24 24"
-            className="relative z-10 h-5 w-5 text-[#F77737]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect width="18" height="18" x="3" y="3" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-          </svg>
+          <Instagram className="h-5 w-5 text-[#F77737]" strokeWidth={1.8} />
         </div>
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Instagram Downloader
+            Paste Instagram link
           </h2>
           <p className="text-sm text-[#A5A5AD]">
-            Paste an Instagram post, Reel, or video link to check authorized download availability.
+            Public posts and Reels supported when available
           </p>
         </div>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <GlassInput
             ref={inputRef}
             id="instagram-url-input"
@@ -86,8 +66,8 @@ export function UrlInput({
             autoCapitalize="none"
             spellCheck={false}
             value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder="Paste your Instagram link here..."
+            onChange={(event) => onChange(event.target.value)}
+            placeholder="Paste Instagram URL"
             aria-label="Instagram media URL"
             aria-describedby="instagram-url-feedback"
             hasError={Boolean(validationError)}
@@ -113,9 +93,9 @@ export function UrlInput({
                   onClick={onPaste}
                   disabled={isBusy || isReadingClipboard}
                   aria-label="Paste from clipboard"
-                  title="Paste link"
+                  title="Paste"
                 >
-                  <ClipboardPaste className="h-4 w-4 text-[#F77737]" aria-hidden="true" />
+                  <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
                 </GlassIconButton>
               </>
             }
@@ -126,24 +106,22 @@ export function UrlInput({
           type="submit"
           size="lg"
           isLoading={isBusy}
-          loadingText={loadingLabel ?? "Processing..."}
-          className="w-full sm:w-auto sm:min-w-[205px] shrink-0"
+          loadingText={loadingLabel ?? "Checking link"}
+          className="w-full shrink-0 sm:w-auto sm:min-w-[170px]"
         >
           <Download className="h-4.5 w-4.5" aria-hidden="true" />
-          <span>Get Download Options</span>
+          <span>Check link</span>
         </GlassPrimaryButton>
       </div>
 
-      <div id="instagram-url-feedback" aria-live="polite" className="min-h-[20px]">
+      <div id="instagram-url-feedback" aria-live="polite" className="min-h-[18px]">
         {validationError ? (
-          <p role="alert" className="text-xs sm:text-sm text-rose-300 font-medium">
+          <p role="alert" className="text-xs font-medium text-rose-300 sm:text-sm">
             {validationError}
           </p>
         ) : (
           <p className="text-xs text-[#71717A]">
-            Supports canonical <code className="text-[#A5A5AD]">instagram.com/p/...</code>,{" "}
-            <code className="text-[#A5A5AD]">/reel/...</code>, and{" "}
-            <code className="text-[#A5A5AD]">/tv/...</code> links.
+            Downloads depend on Instagram access and media permissions
           </p>
         )}
       </div>
