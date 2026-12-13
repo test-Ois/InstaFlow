@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { ClipboardPaste, Download, Instagram, Link2, X } from "lucide-react";
+import { ClipboardPaste, Download, Link2, X } from "lucide-react";
+import { InstagramMark } from "@/components/ui/instagram-mark";
 import { GlassIconButton, GlassPrimaryButton } from "@/components/ui/glass-button";
 import { GlassInput } from "@/components/ui/glass-input";
 
@@ -42,7 +43,7 @@ export function UrlInput({
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22)]"
           aria-hidden="true"
         >
-          <Instagram className="h-5 w-5 text-[#F77737]" strokeWidth={1.8} />
+          <InstagramMark className="h-5 w-5 text-[#F77737]" />
         </div>
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
