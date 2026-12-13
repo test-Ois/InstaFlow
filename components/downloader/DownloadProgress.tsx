@@ -18,16 +18,16 @@ export function DownloadProgress({ progress, onCancel }: DownloadProgressProps) 
     <div
       role="status"
       aria-live="polite"
-      className="rounded-2xl border border-white/15 bg-[#111116]/85 p-4 space-y-3"
+      className="space-y-3 rounded-2xl border border-white/15 bg-[#111116]/85 p-4"
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E1306C]/15 border border-[#E1306C]/30">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E1306C]/30 bg-[#E1306C]/15">
             <DownloadCloud className="h-4 w-4 text-[#F77737]" aria-hidden="true" />
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">
-              {progress.filename ?? "Downloading media..."}
+              {progress.filename ?? "Downloading media"}
             </p>
             <p className="text-xs text-[#A5A5AD]">
               {formatBytes(progress.loadedBytes)}
@@ -49,15 +49,15 @@ export function DownloadProgress({ progress, onCancel }: DownloadProgressProps) 
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={isDeterminate ? (progress.percent ?? 0) : undefined}
-        aria-label="Media download progress"
+        aria-label="Download progress"
       >
         {isDeterminate ? (
           <div
-            className="h-full rounded-full brand-gradient-bar transition-[width] duration-150 ease-out"
+            className="brand-gradient-bar h-full rounded-full transition-[width] duration-150 ease-out"
             style={{ width: `${Math.max(4, progress.percent ?? 0)}%` }}
           />
         ) : (
-          <div className="h-full w-1/2 rounded-full brand-gradient-bar animate-glass-shimmer" />
+          <div className="animate-glass-shimmer brand-gradient-bar h-full w-1/2 rounded-full" />
         )}
       </div>
     </div>
