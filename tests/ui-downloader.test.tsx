@@ -121,7 +121,7 @@ describe("InstaFlow UI and Downloader interactions", () => {
     });
 
     fireEvent.click(submitBtn);
-    expect(await screen.findByText(/Media Unavailable for Download/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Download not available/i)).toBeInTheDocument();
   });
 
   it("displays authorized preview & download options and runs download flow cleanly", async () => {
