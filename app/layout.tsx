@@ -23,27 +23,25 @@ function resolveMetadataBase(): URL {
     try {
       return new URL(raw);
     } catch {
-      // Fallback safely if env var is malformed
+      // Use the production origin if the configured URL is invalid
     }
   }
-  return new URL("https://instaflow.app");
+  return new URL("https://instaflow-pi-woad.vercel.app");
 }
 
 export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
   title: {
-    default: "InstaFlow — Your videos. Your flow.",
+    default: "InstaFlow | Instagram Downloader",
     template: "%s | InstaFlow",
   },
-  description:
-    "Paste. Process. Download. A fast, minimal, privacy-first Instagram media downloader for checking authorized media availability and downloading permitted files.",
+  description: "Download supported Instagram Reels and posts with a link",
   applicationName: "InstaFlow",
   keywords: [
     "InstaFlow",
-    "Instagram media downloader",
+    "Instagram downloader",
     "Instagram Reels downloader",
-    "Instagram video saver",
-    "privacy-first downloader",
+    "Instagram video downloader",
   ],
   icons: {
     icon: [
@@ -53,24 +51,22 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "InstaFlow — Your videos. Your flow.",
-    description:
-      "Download your favourite Instagram media with a simple link. Fast, easy, and hassle-free.",
+    title: "InstaFlow | Instagram Downloader",
+    description: "Download supported Instagram Reels and posts with a link",
     siteName: "InstaFlow",
     images: [
       {
         url: "/images/instaflow-og.svg",
         width: 1200,
         height: 630,
-        alt: "InstaFlow — Your videos. Your flow.",
+        alt: "InstaFlow Instagram Downloader",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "InstaFlow — Your videos. Your flow.",
-    description:
-      "Paste. Process. Download. A minimal, privacy-conscious Instagram media downloader.",
+    title: "InstaFlow | Instagram Downloader",
+    description: "Download supported Instagram Reels and posts with a link",
     images: ["/images/instaflow-og.svg"],
   },
 };
@@ -101,7 +97,6 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {/* Subtle ambient Obsidian + Instagram Sunset lighting */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-500"
