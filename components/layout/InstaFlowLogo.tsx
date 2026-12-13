@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Instagram } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface InstaFlowLogoProps {
@@ -11,11 +12,10 @@ export function InstaFlowLogo({ className, size = "md" }: InstaFlowLogoProps) {
   const textSize = size === "sm" ? "text-lg" : "text-xl";
 
   return (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+    <span className={cn("inline-flex select-none items-center gap-2.5", className)}>
       <span
         className={cn(
-          "relative inline-flex items-center justify-center overflow-hidden shadow-[0_6px_20px_-4px_rgba(225,48,108,0.5)]",
-          "border border-white/25",
+          "inline-flex items-center justify-center border border-white/25 shadow-[0_6px_20px_-4px_rgba(225,48,108,0.4)]",
           iconSize
         )}
         style={{
@@ -24,22 +24,9 @@ export function InstaFlowLogo({ className, size = "md" }: InstaFlowLogoProps) {
         }}
         aria-hidden="true"
       >
-        <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
-        <svg
-          viewBox="0 0 24 24"
-          className="relative z-10 h-4.5 w-4.5 text-white"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 4.5v10.5" />
-          <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
-          <path d="M5.5 19h13" />
-        </svg>
+        <Instagram className="relative z-10 h-[19px] w-[19px] text-white" strokeWidth={2} />
       </span>
-      <span className={cn("font-semibold tracking-tight leading-none", textSize)}>
+      <span className={cn("font-semibold leading-none tracking-tight", textSize)}>
         <span className="text-white">Insta</span>
         <span className="brand-gradient-text">Flow</span>
       </span>
