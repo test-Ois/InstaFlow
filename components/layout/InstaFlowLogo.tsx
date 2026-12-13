@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Instagram } from "lucide-react";
+import { InstagramMark } from "@/components/ui/instagram-mark";
 import { cn } from "@/lib/utils";
 
 export interface InstaFlowLogoProps {
@@ -24,7 +24,7 @@ export function InstaFlowLogo({ className, size = "md" }: InstaFlowLogoProps) {
         }}
         aria-hidden="true"
       >
-        <Instagram className="relative z-10 h-[19px] w-[19px] text-white" strokeWidth={2} />
+        <InstagramMark className="relative z-10 h-[19px] w-[19px] text-white" />
       </span>
       <span className={cn("font-semibold leading-none tracking-tight", textSize)}>
         <span className="text-white">Insta</span>
