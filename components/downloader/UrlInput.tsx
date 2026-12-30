@@ -68,7 +68,7 @@ export function UrlInput({
             spellCheck={false}
             value={value}
             onChange={(event) => onChange(event.target.value)}
-            placeholder="Paste Instagram URL"
+            placeholder="https://www.instagram.com/reel/..."
             aria-label="Instagram media URL"
             aria-describedby="instagram-url-feedback"
             hasError={Boolean(validationError)}
@@ -122,7 +122,7 @@ export function UrlInput({
           </p>
         ) : (
           <p className="text-xs text-[#71717A]">
-            Downloads depend on Instagram access and media permissions
+            Paste a public Instagram post or Reel link. Availability depends on Instagram access and media permissions.
           </p>
         )}
       </div>
