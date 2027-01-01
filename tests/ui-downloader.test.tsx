@@ -52,7 +52,7 @@ describe("InstaFlow UI and Downloader interactions", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Instagram downloader"
     );
-    expect(screen.getByPlaceholderText("Paste Instagram URL")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("https://www.instagram.com/reel/...")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Check link/i })).toBeInTheDocument();
     expect(screen.queryByText(/Frequently Asked Questions/i)).toBeNull();
     expect(screen.queryByText(/Why InstaFlow/i)).toBeNull();
@@ -102,7 +102,7 @@ describe("InstaFlow UI and Downloader interactions", () => {
       </ToastProvider>
     );
 
-    const input = screen.getByPlaceholderText("Paste Instagram URL");
+    const input = screen.getByPlaceholderText("https://www.instagram.com/reel/...");
     const submitBtn = screen.getByRole("button", { name: /Check link/i });
 
     fireEvent.change(input, { target: { value: "https://youtube.com/watch?v=123" } });
@@ -189,7 +189,7 @@ describe("InstaFlow UI and Downloader interactions", () => {
       </ToastProvider>
     );
 
-    const input = screen.getByPlaceholderText("Paste Instagram URL");
+    const input = screen.getByPlaceholderText("https://www.instagram.com/reel/...");
     fireEvent.change(input, {
       target: { value: "https://www.instagram.com/reel/C8Sample123/" },
     });
